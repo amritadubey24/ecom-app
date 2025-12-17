@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Category - Admin</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        referrerpolicy="no-referrer" />
+    <link href="/assets/css/scss/theame.min.css" rel="stylesheet" />
+
+
+</head>
+
+<body>
+    <!-- header  -->
+    <%- include('../partials/header') %>
+
+        <!-- sidebar  -->
+        <%- include('../partials/sidebar') %>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="form-container">
+                    <%- body %>
+                </div>
+            </main>
+
+            <!-- footer  -->
+            <%- include('../partials/footer') %>
+                <script>
+                    // Auto remove success message after 2 seconds
+                    const msgDiv = document.getElementById('success-msg');
+                    if (msgDiv) {
+                        setTimeout(() => {
+                            msgDiv.style.display = 'none';
+                        }, 2000); // 2000ms = 2 seconds
+                    }
+
+
+                    async function toggleStatus(id, btn) {
+                        try {
+                            const res = await fetch(`/admin/categories/toggle/${id}`, {
+                                method: 'PATCH',
+                            });
+                            const data = await res.json();
+
+                            if (data.isActive) {
+                                btn.textContent = 'Show';
+                                btn.classList.remove('btn-danger');
+                                btn.classList.add('btn-success');
+                            } else {
+                                btn.textContent = 'Hide';
+                                btn.classList.remove('btn-success');
+                                btn.classList.add('btn-danger');
+                            }
+
+                            alert(data.message);
+                        } catch (err) {
+                            console.error(err);
+                            alert('Something went wrong');
+                        }
+                    }                                                                                                                                       
+                </script>

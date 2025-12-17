@@ -1,0 +1,33 @@
+<section class="category-section">
+    <div class="page-header">
+        <div class="row justify-content-between">
+
+            <div class="col-6">
+                <h2 class="page-title">Add New Category</h2>
+            </div>
+            <div class="col-6 text-end">
+                <a class="btn btn-primary" href="categories">Back to Categories</a>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 form-wrapper">
+            <form action="/admin/categories" method="POST" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Category Name</label>
+                        <input type="text" name="name" class="form-control" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Image</label>
+                        <input type="file" name="image" class="form-control" accept="image/*" required />
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Add Category</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+</section>

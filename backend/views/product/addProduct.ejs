@@ -1,0 +1,111 @@
+<section class="category-section">
+    <div class="page-header">
+        <div class="row justify-content-between">
+
+            <div class="col-6">
+                <h2 class="page-title">Add New Product</h2>
+            </div>
+            <div class="col-6 text-end">
+                <a class="btn btn-primary" href="/admin/products">Back to Products</a>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 form-wrapper">
+            <form action="/admin/products/create" method="POST" enctype="multipart/form-data">
+                <div class="row">
+                    <!-- Category Name -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Select Category</label>
+                        <select name="category" class="form-select" required>
+                            <option value="">Select Category</option>
+                            <% categories.forEach(cat=> { %>
+                                <option value="<%= cat._id %>">
+                                    <%= cat.name %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+
+
+                    <!-- Product Name -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Enter product name" required>
+                    </div>
+
+
+
+                    <!-- Image -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Product Image</label>
+                        <input type="file" name="image" class="form-control" accept="image/*" required>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Price</label>
+                        <input type="number" name="price" class="form-control" placeholder="Enter product price"
+                            required>
+                    </div>
+
+                    <!-- Offer Price -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Offer Price</label>
+                        <input type="number" name="offerPrice" class="form-control" placeholder="Enter offer price">
+                    </div>
+
+                    <!-- Product Variant: Color -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Color</label>
+                        <input type="text" name="color" class="form-control" placeholder="Enter color(s)">
+                    </div>
+
+                    <!-- Product Variant: Size -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Size</label>
+                        <input type="text" name="size" class="form-control" placeholder="Enter size(s)">
+                    </div>
+
+
+
+                    <!-- SKU / Product Code -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">SKU / Product Code</label>
+                        <input type="text" name="sku" class="form-control" placeholder="Enter SKU or product code">
+                    </div>
+
+                    <!-- Stock Status / Availability -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Stock Status</label>
+                        <select name="stock_status" class="form-select" required>
+                            <option value="">Select status</option>
+                            <option value="in_stock">In Stock</option>
+                            <option value="out_of_stock">Out of Stock</option>
+                            <option value="pre_order">Pre-order</option>
+                        </select>
+                    </div>
+
+                    <!-- Brand / Manufacturer -->
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Brand / Manufacturer</label>
+                        <input type="text" name="brand" class="form-control" placeholder="Enter brand or manufacturer">
+                    </div>
+                    <!-- Product Description -->
+                    <div class="col-12 mb-3">
+                        <label class="form-label">Product Description</label>
+                        <textarea name="description" class="form-control" rows="3"
+                            placeholder="Enter product description" required></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+    </div>
+</section>

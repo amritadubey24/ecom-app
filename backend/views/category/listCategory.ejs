@@ -1,0 +1,87 @@
+<section class="category-section">
+    <div class="page-header">
+        <div class="row justify-content-between">
+
+            <div class="col-6">
+                <h2 class="page-title">All Categories</h2>
+            </div>
+            <div class="col-6 text-end">
+                <a class="btn btn-primary" href="categories/add">Add New Category</a>
+            </div>
+        </div>
+    </div>
+    <% if (typeof msg !=='undefined' ) { %>
+        <div id="success-msg" class="alert alert-success">
+            <%= msg %>
+        </div>
+        <% } %>
+            <div class="row">
+                <div class="col-12 table-wrapper">
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle text-center">
+                            <thead>
+                                <th>S. No</th>
+                                <th>Name</th>
+                                <th>Slug</th>
+                                <th>Image</th>
+                                <th>Products</th>
+                                <th>Show/Hide</th>
+                                <th>Action</th>
+                            </thead>
+                            <tr>
+                                <tbody>
+
+                                    <% categories.forEach((cat, index)=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= index + 1 %>
+                                            </td>
+                                            <td>
+                                                <%= cat.name %>
+                                            </td>
+                                            <td>
+                                                <%= cat.slug %>
+                                            </td>
+                                            <td><img src="/uploads/categories/<%= cat.image %>" width="80" /></td>
+                                            <td>
+                                                <a href="/admin/products/category/<%= cat._id %>"
+                                                    class="btn btn-sm btn-link">
+                                                    View Products
+                                                </a>
+                                            </td>
+                                            <td><button
+                                                    class="btn btn-sm <%= cat.isActive ? 'btn-success' : 'btn-danger' %>"
+                                                    onclick="toggleStatus('<%= cat._id %>', this)">
+                                                    <%= cat.isActive ? 'Show' : 'Hide' %>
+                                                </button></td>
+                                            <td>
+                                                <ul class="action-icons">
+                                                    <!-- Edit Link -->
+                                                    <li>
+                                                        <a href="/admin/categories/edit/<%= cat._id %>" title="Edit">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </a>
+                                                    </li>
+
+                                                    <!-- Delete Link -->
+                                                    <li>
+                                                        <a href="/admin/categories/delete/<%= cat._id %>"
+                                                            title="Delete">
+                                                            <i class="fa fa-trash"></i>
+                                                        </a>
+                                                    </li>
+
+                                                </ul>
+                                            </td>
+
+
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+</section>

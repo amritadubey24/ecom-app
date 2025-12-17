@@ -1,0 +1,109 @@
+<section class="category-section">
+    <div class="page-header">
+        <div class="row justify-content-between">
+            <div class="col-6">
+                <h2 class="page-title">View Product</h2>
+            </div>
+            <div class="col-6 text-end">
+                <a class="btn btn-primary" href="/admin/products">Back to Products</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 form-wrapper">
+            <table class="table table-bordered table-responsive table-wrapper">
+                <tbody>
+
+                    <tr>
+                        <th width="25%">Category</th>
+                        <td>
+                            <%= product.category?.name %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Product Name</th>
+                        <td>
+                            <%= product.name %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Price</th>
+                        <td>₹ <%= product.price %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Offer Price</th>
+                        <td>
+                            <% if (product.offerPrice) { %>
+                                ₹ <%= product.offerPrice %>
+                                    <% } else { %>
+                                        <span class="text-muted">N/A</span>
+                                        <% } %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Color</th>
+                        <td>
+                            <%= product.variants?.colors || '' %>
+                                <!-- <%= product.color || 'N/A' %> -->
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Size</th>
+                        <td>
+                            <%= product.variants?.sizes || '' %>
+                                <!-- <%= product.size || 'N/A' %> -->
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>SKU / Product Code</th>
+                        <td>
+                            <%= product.sku || 'N/A' %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Stock Status</th>
+                        <td>
+                            <%= product.stock_status || 'N/A' %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Brand / Manufacturer</th>
+                        <td>
+                            <%= product.brand || 'N/A' %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Description</th>
+                        <td>
+                            <%= product.description %>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Product Image</th>
+                        <td>
+                            <% if (product.image) { %>
+                                <img src="/uploads/products/<%= product.image %>" class="img-fluid rounded"
+                                    style="max-height:150px;">
+                                <% } else { %>
+                                    <span class="text-muted">No image</span>
+                                    <% } %>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
